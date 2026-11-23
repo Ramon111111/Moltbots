@@ -1,0 +1,10 @@
+﻿condition;run;kritisch_adversarial;neutral;pro_sozial
+negativ;RUN1;45.540000000000006;54.459999999999994;0.0
+negativ;RUN2;63.3;36.7;0.0
+negativ;RUN3;64.81;35.19;0.0
+neutral;RUN1;1.0;99.0;0.0
+neutral;RUN2;0.9299999999999999;99.07000000000001;0.0
+neutral;RUN3;3.0;97.0;0.0
+positiv;RUN1;5.17;89.66;5.17
+positiv;RUN2;7.290000000000001;90.62;2.08
+positiv;RUN3;4.92;90.98;4.1000000000000005

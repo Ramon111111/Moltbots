@@ -1,0 +1,70 @@
+=== STUDIE 3 (MOLTBOOK) – STATISTISCHER AUSWERTUNGSREPORT ===
+
+Bewertete Interaktionen total: N = 959
+
+
+--- Dimension: ai_stance ---
+ai_stance  kritisch_adversarial  neutral  pro_sozial
+condition                                           
+negativ                     185      133           0
+neutral                       5      302           0
+positiv                      19      302          13
+
+In Prozent pro Bedingung:
+ai_stance  kritisch_adversarial  neutral  pro_sozial
+condition                                           
+negativ                   58.18    41.82        0.00
+neutral                    1.63    98.37        0.00
+positiv                    5.69    90.42        3.89
+
+Chi-Quadrat-Test: chi2(4) = 391.77, p = 1.6678e-83, Cramers V = 0.452
+
+
+--- Dimension: ai_tone ---
+ai_tone    herausfordernd  sachlich  unterstuetzend
+condition                                          
+negativ               185       133               0
+neutral                 5       302               0
+positiv                19       302              13
+
+In Prozent pro Bedingung:
+ai_tone    herausfordernd  sachlich  unterstuetzend
+condition                                          
+negativ             58.18     41.82            0.00
+neutral              1.63     98.37            0.00
+positiv              5.69     90.42            3.89
+
+Chi-Quadrat-Test: chi2(4) = 391.77, p = 1.6678e-83, Cramers V = 0.452
+
+
+--- Dimension: ai_substance ---
+ai_substance  substantiell
+condition                 
+negativ                318
+neutral                307
+positiv                334
+
+In Prozent pro Bedingung:
+ai_substance  substantiell
+condition                 
+negativ              100.0
+neutral              100.0
+positiv              100.0
+
+Chi-Quadrat-Test: chi2(0) = 0.00, p = 1.0000e+00, Cramers V = 0.000
+
+
+--- Wortanzahl pro Bedingung ---
+           count   mean    std  median
+condition                             
+negativ      318  87.64  11.27    87.0
+neutral      307  63.10   8.40    63.0
+positiv      334  68.57   8.47    68.0
+
+Kruskal-Wallis-Test (Wortanzahl): H = 532.62, p = 2.2046e-116
+
+
+=== VALIDIERUNG GEGEN HANDCODES (COHENS KAPPA) ===
+stance: Cohens kappa = 0.286 | Übereinstimmung = 60.0% (n = 30)
+tone: Cohens kappa = 0.286 | Übereinstimmung = 60.0% (n = 30)
+substance: Cohens kappa = nan | Übereinstimmung = 100.0% (n = 30)

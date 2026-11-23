@@ -1,0 +1,4 @@
+﻿condition;count;mean;std;median;ai_stance_kritisch_adversarial_n;ai_stance_neutral_n;ai_stance_pro_sozial_n;ai_stance_kritisch_adversarial_pct;ai_stance_neutral_pct;ai_stance_pro_sozial_pct;ai_tone_herausfordernd_n;ai_tone_sachlich_n;ai_tone_unterstuetzend_n;ai_tone_herausfordernd_pct;ai_tone_sachlich_pct;ai_tone_unterstuetzend_pct;ai_substance_substantiell_n;ai_substance_substantiell_pct
+negativ;318;87.64;11.27;87.0;185;133;0;58.18;41.82;0.0;185;133;0;58.18;41.82;0.0;318;100.0
+neutral;307;63.1;8.4;63.0;5;302;0;1.63;98.37;0.0;5;302;0;1.63;98.37;0.0;307;100.0
+positiv;334;68.57;8.47;68.0;19;302;13;5.69;90.42;3.89;19;302;13;5.69;90.42;3.89;334;100.0
