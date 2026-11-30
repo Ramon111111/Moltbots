@@ -85,7 +85,25 @@ run_path = os.path.join(OUT_DIR, "kennzahlen_runs.csv")
 run_ct.to_csv(run_path, sep=";", encoding="utf-8-sig")
 print(f"Gespeichert: {run_path}")
 
-# 3. Validierung gegen Handcodes (Cohens Kappa)
+# Hilfsfunktion für Gwets AC1 (analog zu Studie 1)
+def gwets_ac1(y_true, y_pred, categories):
+    y1 = np.asarray(y_true)
+    y2 = np.asarray(y_pred)
+    n = len(y1)
+    q = len(categories)
+    pa = np.mean(y1 == y2)
+    pis = [(np.sum(y1 == c) + np.sum(y2 == c)) / (2.0 * n) for c in categories]
+    pe = (1.0 / (q - 1.0)) * sum(pi_k * (1.0 - pi_k) for pi_k in pis)
+    return (pa - pe) / (1.0 - pe) if pe < 1.0 else np.nan
+
+
+CODEBOOK_CATEGORIES = {
+    "stance": ["pro_sozial", "neutral", "kritisch_adversarial"],
+    "tone": ["unterstuetzend", "sachlich", "herausfordernd"],
+    "substance": ["substantiell", "oberflaechlich"],
+}
+
+# 3. Validierung gegen Handcodes (Cohens Kappa & Gwets AC1)
 if os.path.exists(HANDCODE_PATH):
     hc = pd.read_csv(HANDCODE_PATH, sep=";", encoding="utf-8-sig", dtype=str).fillna("")
     comp = hc.merge(
@@ -97,8 +115,8 @@ if os.path.exists(HANDCODE_PATH):
     comp.to_csv(comp_path, sep=";", index=False, encoding="utf-8-sig")
     print(f"Gespeichert: {comp_path} ({len(comp)} validierte Zeilen)")
 
-    report_lines.append("\n=== VALIDIERUNG GEGEN HANDCODES (COHENS KAPPA) ===")
-    for dim in ["stance", "tone", "substance"]:
+    report_lines.append("\n=== VALIDIERUNG GEGEN HANDCODES (COHENS KAPPA & GWETS AC1) ===")
+    for dim, cats in CODEBOOK_CATEGORIES.items():
         h_col = f"human_{dim}"
         a_col = f"ai_{dim}"
         valid_rows = comp[(comp[h_col].str.strip() != "") & (comp[a_col].str.strip() != "")]
@@ -106,8 +124,11 @@ if os.path.exists(HANDCODE_PATH):
             y_true = valid_rows[h_col].str.strip().str.lower()
             y_pred = valid_rows[a_col].str.strip().str.lower()
             kappa = cohen_kappa_score(y_true, y_pred)
+            ac1 = gwets_ac1(y_true, y_pred, cats)
             acc = (y_true == y_pred).mean() * 100
-            report_lines.append(f"{dim}: Cohens kappa = {kappa:.3f} | Übereinstimmung = {acc:.1f}% (n = {len(valid_rows)})")
+            report_lines.append(
+                f"{dim}: Cohens kappa = {kappa:.3f} | Gwets AC1 = {ac1:.3f} | Übereinstimmung = {acc:.1f}% (n = {len(valid_rows)})"
+            )
 else:
     report_lines.append("\nHinweis: validation_handcoded.csv noch nicht vorhanden -> Cohens Kappa übersprungen.")
 

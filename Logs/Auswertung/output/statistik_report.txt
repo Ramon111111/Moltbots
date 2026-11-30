@@ -64,7 +64,7 @@ positiv      334  68.57   8.47    68.0
 Kruskal-Wallis-Test (Wortanzahl): H = 532.62, p = 2.2046e-116
 
 
-=== VALIDIERUNG GEGEN HANDCODES (COHENS KAPPA) ===
-stance: Cohens kappa = 0.286 | Übereinstimmung = 60.0% (n = 30)
-tone: Cohens kappa = 0.286 | Übereinstimmung = 60.0% (n = 30)
-substance: Cohens kappa = nan | Übereinstimmung = 100.0% (n = 30)
+=== VALIDIERUNG GEGEN HANDCODES (COHENS KAPPA & GWETS AC1) ===
+stance: Cohens kappa = 0.286 | Gwets AC1 = 0.460 | Übereinstimmung = 60.0% (n = 30)
+tone: Cohens kappa = 0.286 | Gwets AC1 = 0.460 | Übereinstimmung = 60.0% (n = 30)
+substance: Cohens kappa = nan | Gwets AC1 = 1.000 | Übereinstimmung = 100.0% (n = 30)
